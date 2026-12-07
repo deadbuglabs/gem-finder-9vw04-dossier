@@ -284,6 +284,6 @@ The prize was re-verified at 9:12 p.m. CST: balance 2,020,760 sats (0.0202076 BT
 
 The BINGO GIF was confirmed live by direct read of the author’s with_replies timeline at 8:55 p.m. and 9:05 p.m. CST: status 2126384850781475133, 27 November 2026, reply to solver1998, no text, Larry David BINGO GIF, 8 replies, 1 like, 994 views. Cloud browsers still return HTTP 403 on x.com; the device browser reads it fine.
 
-The original 9vw04 announcement post now shows as “This post is unavailable” on X, so the @deadbuglabz reply is orphaned under a dead parent.
+The original 9vw04 announcement post was re-checked live at 11:09 p.m. CST on 6 December 2026 and is LIVE (39.8K views, 131 replies) — the 8:55 p.m. “This post is unavailable” reading was a thread-view artifact, so the @deadbuglabz reply is NOT orphaned. A second reply was posted at 10:30 p.m. CST under the author’s 5 December $pls post (status 2129795571020091838), also unanswered.
 
 The author’s only puzzle-related activity since 27 November is the BINGO GIF reply to solver1998. He has not answered solver1998’s follow-ups of 28 November or 1 December, or anyone else in that thread. His other posts since 27 November - a 5 December meme-coin post, a 5 December Bitcoin post, a 5 December reply to Ansem, and a 30 November quote - are all non-puzzle.
