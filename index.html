@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Gem Finder 9vw04 — Dossier and Letter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e9eef1; --bg2:#dde6ea; --panel:#f7fafb; --panel2:#eef3f5;
+  --ink:#0b1620; --muted:#4a5d6b; --line:#b9c9d1;
+  --cyan:#087e9b; --cyan-bright:#0aa6c6; --amber:#9a6a00; --amber-bg:#fdf3d7;
+  --red:#b42334; --red-bg:#fdebec; --green:#14734a; --green-bg:#e2f3e9;
+  --grid-cell:#ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#05090e; --bg2:#08111a; --panel:#0b1620; --panel2:#0e1c29;
+    --ink:#dbeaf2; --muted:#8aa3b3; --line:#1e3446;
+    --cyan:#2dd4ee; --cyan-bright:#67e8f9; --amber:#f5b942; --amber-bg:#2a2110;
+    --red:#ff5d6e; --red-bg:#2b1116; --green:#3ddc97; --green-bg:#0d241a;
+    --grid-cell:#0a141f;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.6;font-size:16px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+h1,h2,h3{font-family:"Chakra Petch","IBM Plex Sans",sans-serif;line-height:1.15;margin:0}
+a{color:var(--cyan)}
+button{min-height:44px;min-width:44px;cursor:pointer;font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 64px}
+
+/* HUD header */
+.hud{position:relative;overflow:hidden;background:var(--bg2);border-bottom:1px solid var(--line);padding:34px 0 26px}
+.hud::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;opacity:.28;pointer-events:none}
+.hud .wrap{position:relative;padding-bottom:0}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin:0 0 10px}
+h1{font-size:clamp(30px,6vw,54px);font-weight:700;letter-spacing:.01em}
+h1 .motif{color:var(--amber)}
+.lede{max-width:72ch;color:var(--muted);font-size:17px;margin:14px 0 0}
+.statusrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);padding:8px 14px;font-family:"IBM Plex Mono",monospace;font-size:13px;min-height:40px}
+.chip.red{color:var(--red);border-color:var(--red);background:var(--red-bg);font-weight:600}
+.chip.amber{color:var(--amber);border-color:var(--amber);background:var(--amber-bg)}
+.chip.green{color:var(--green);border-color:var(--green);background:var(--green-bg)}
+.dot{width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}
+@media (prefers-color-scheme: dark){.dot.pulse{animation:pulse 2s infinite}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* Nav */
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;text-decoration:none;color:var(--ink);font-family:"IBM Plex Mono",monospace;font-size:13px;border:1px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:var(--cyan);color:var(--cyan)}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:26px 0 0}
+.stat{background:var(--panel);border:1px solid var(--line);padding:16px 18px;position:relative}
+.stat::before{content:"";position:absolute;top:0;left:0;width:26px;height:3px;background:var(--cyan)}
+.stat .label{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.stat .value{font-family:"Chakra Petch",sans-serif;font-size:26px;font-weight:700;margin-top:4px;word-break:break-all}
+.stat .sub{font-size:13px;color:var(--muted);margin-top:2px}
+
+section{margin-top:52px}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:20px;flex-wrap:wrap}
+.sec-head .no{font-family:"IBM Plex Mono",monospace;color:var(--cyan);font-size:14px}
+.sec-head h2{font-size:clamp(22px,4vw,32px)}
+.sec-head p{color:var(--muted);margin:0;flex-basis:100%;max-width:78ch}
+@media(min-width:760px){.sec-head p{flex-basis:auto;flex:1;text-align:right}}
+
+/* Charts */
+.charts{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:860px){.charts{grid-template-columns:1fr 1fr}}
+.card{background:var(--panel);border:1px solid var(--line);padding:20px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card .note{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+.card svg{width:100%;height:auto;display:block;margin-top:12px}
+.axis{stroke:var(--line);stroke-width:1}
+.axislab{fill:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:10.5px}
+.vallab{fill:var(--ink);font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600}
+.bar-c{fill:var(--cyan)} .bar-a{fill:var(--amber)} .bar-r{fill:var(--red)} .bar-g{fill:var(--green)}
+.chance{stroke:var(--red);stroke-width:1.5;stroke-dasharray:5 4}
+
+/* Grid */
+.gridbox{background:var(--panel);border:1px solid var(--line);padding:18px;overflow:hidden}
+.digitgrid{font-family:"IBM Plex Mono",monospace;font-size:clamp(10px,2.6vw,15px);line-height:1.9;letter-spacing:.14em;white-space:nowrap}
+.digitgrid .row{display:flex;gap:0}
+.digitgrid .rownum{color:var(--muted);width:2.2em;flex:none;font-size:.78em;padding-top:.25em}
+.digitgrid .d{width:1.28em;text-align:center;flex:none}
+.digitgrid .d.hot{color:var(--amber);font-weight:700}
+.gridmeta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.gridmeta .chip{font-size:12.5px}
+.cycle{font-family:"IBM Plex Mono",monospace;background:var(--panel2);border:1px solid var(--line);padding:12px 14px;word-break:break-all;font-size:14px;margin-top:14px}
+
+/* Timeline */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:1fr;gap:2px;padding:14px 0;border-bottom:1px solid var(--line)}
+@media(min-width:700px){.tl li{grid-template-columns:150px 1fr;gap:18px}}
+.tl .when{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--cyan);font-weight:600}
+.tl .what strong{display:block;font-size:16px}
+.tl .what span{color:var(--muted);font-size:14.5px}
+
+/* Tables / lists */
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+td.num{font-family:"IBM Plex Mono",monospace;text-align:right;white-space:nowrap}
+th.num{text-align:right}
+@media(max-width:700px){
+  table,thead,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr{border:1px solid var(--line);background:var(--panel2);padding:12px 14px;margin-bottom:10px}
+  td{border-bottom:none;padding:4px 0}
+  td:first-child{font-size:16px}
+  td.num{text-align:left;white-space:normal}
+  td.num::before{content:"TESTED: ";color:var(--muted);font-size:12px;letter-spacing:.08em}
+}
+.result-zero{color:var(--red);font-weight:600;font-family:"IBM Plex Mono",monospace}
+.stack{display:grid;gap:14px}
+@media(min-width:860px){.stack.two{grid-template-columns:1fr 1fr}}
+.mini{background:var(--panel);border:1px solid var(--line);padding:18px 20px}
+.mini h3{font-size:17px;margin-bottom:8px}
+.mini p,.mini li{font-size:15px}
+.mini ul{margin:8px 0 0;padding-left:20px}
+.mini li{margin:5px 0}
+
+/* Letter */
+.letter{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--amber);padding:clamp(20px,4vw,44px)}
+.letter .meta{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.letter .meta div{margin:3px 0}
+.letter .meta b{color:var(--ink)}
+.letter p{max-width:78ch;margin:0 0 14px}
+.letter h3{font-size:19px;margin:26px 0 10px}
+.letter blockquote{margin:16px 0;padding:14px 18px;background:var(--panel2);border:1px solid var(--line);font-family:"IBM Plex Mono",monospace;font-size:14px;word-break:break-all}
+.qs{display:grid;gap:12px;margin-top:6px}
+.q{background:var(--panel2);border:1px solid var(--line);padding:16px 18px;display:grid;grid-template-columns:44px 1fr;gap:14px}
+.q .n{font-family:"Chakra Petch",sans-serif;font-size:26px;font-weight:700;color:var(--amber);line-height:1}
+.q h4{margin:0 0 6px;font-size:16.5px;font-family:"Chakra Petch",sans-serif}
+.q p{margin:0;font-size:14.5px;color:var(--muted)}
+.sig{margin-top:26px;font-family:"IBM Plex Mono",monospace;font-size:14px}
+.verify{background:var(--green-bg);border:1px solid var(--green);padding:16px 18px;font-size:14.5px;margin-top:18px}
+.verify b{color:var(--green)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13.5px;font-family:"IBM Plex Mono",monospace}
+.copybtn{background:var(--panel);border:1px solid var(--cyan);color:var(--cyan);padding:8px 16px;font-family:"IBM Plex Mono",monospace;font-size:13px}
+.copybtn:hover{background:var(--cyan);color:var(--bg)}
+select{min-height:44px;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:6px 10px;font-family:"IBM Plex Mono",monospace}
+.motifout{font-family:"IBM Plex Mono",monospace;font-size:15px;margin-top:10px}
+.motifout b{color:var(--amber);font-size:19px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<header class="hud">
+  <div class="wrap">
+    <p class="kicker">Deadbug Labs · Case file 9VW04 · Dossier + Letter on one page</p>
+    <h1>GEM FINDER <span class="motif">9vw04</span></h1>
+    <p class="lede">A Bitcoin puzzle announced 21 December 2024. Everything below was checked the same way: a candidate counted only if the key it produced derived the author's compressed public key and address exactly. Nothing else counted, however good it looked.</p>
+    <div class="statusrow">
+      <span class="chip red"><span class="dot pulse"></span>STATUS: UNSOLVED</span>
+      <span class="chip amber">PRIZE: 2,020,760 SATS · 0.0202076 BTC</span>
+      <span class="chip green">LAST VERIFIED: 6 DEC 2026 · 9:12 PM CST</span>
+      <span class="chip">OPEN LEADS: 1 — THE AUTHOR'S REPLY</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="label">Prize address</div><div class="value mono" style="font-size:14px">bc1qr5mssp6snmduqp9enx4dzmcxvk7qw83lceyy2v</div><div class="sub"><button class="copybtn" id="copyAddr" type="button">Copy address</button> <span id="copyMsg" aria-live="polite"></span></div></div>
+      <div class="stat"><div class="label">Public key</div><div class="value mono" style="font-size:12.5px">039d7ce87733444acfde33960964344d8201d2d92ccdad0f5045e40fdcf963475b</div><div class="sub">Compressed · the exact-match target for every test</div></div>
+      <div class="stat"><div class="label">Candidates tested</div><div class="value">1,000,000+</div><div class="sub">Across all families · 0 matches · 0 checksum-valid WIFs from grid characters</div></div>
+      <div class="stat"><div class="label">The grid</div><div class="value">525 digits</div><div class="sub">21 rows × 50 characters · 1,050 cells · letters carry no information</div></div>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Page sections"><div class="wrap">
+  <a href="#graphs">Graphs</a><a href="#grid">The Grid</a><a href="#hints">Hint Timeline</a><a href="#closed">Closed Work</a><a href="#thinking">The Thinking</a><a href="#letter">The Letter</a><a href="#questions">5 Questions</a><a href="#postscript">Postscript</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ============ GRAPHS ============ -->
+<section id="graphs">
+  <div class="sec-head"><span class="no">01</span><h2>The search, in graphs</h2><p>Every number plotted here is a count stated in the dossier. Bars start at zero.</p></div>
+  <div class="charts">
+
+    <div class="card">
+      <h3>Candidates screened, by method family</h3>
+      <p class="note" style="margin-top:0">WIF-length windows or candidates per family. Every family returned zero.</p>
+      <svg viewBox="0 0 560 300" role="img" aria-label="Horizontal bar chart: variable-step walks 332,157; nine-residue re-sweep 331,549; skip cipher windows 198,404; Caesar windows 93,002; Atbash windows 70,752; Vigenère windows 26,817. All zero hits.">
+        <!-- axis max 350,000 ; plot x from 150 to 540 => 390px / 350000 -->
+        <line class="axis" x1="150" y1="10" x2="150" y2="262"/>
+        <line class="axis" x1="150" y1="262" x2="540" y2="262"/>
+        <text class="axislab" x="150" y="282">0</text><text class="axislab" x="322" y="282">175k</text><text class="axislab" x="492" y="282">350k</text>
+        <text class="axislab" x="144" y="34" text-anchor="end">Walks (digit-step)</text><rect class="bar-c" x="150" y="20" width="370" height="18"/><text class="vallab" x="526" y="34">332,157</text>
+        <text class="axislab" x="144" y="76" text-anchor="end">Nine-residue sweep</text><rect class="bar-c" x="150" y="62" width="369" height="18"/><text class="vallab" x="525" y="76">331,549</text>
+        <text class="axislab" x="144" y="118" text-anchor="end">Skip windows</text><rect class="bar-c" x="150" y="104" width="221" height="18"/><text class="vallab" x="377" y="118">198,404</text>
+        <text class="axislab" x="144" y="160" text-anchor="end">Caesar windows</text><rect class="bar-a" x="150" y="146" width="104" height="18"/><text class="vallab" x="260" y="160">93,002</text>
+        <text class="axislab" x="144" y="202" text-anchor="end">Atbash windows</text><rect class="bar-a" x="150" y="188" width="79" height="18"/><text class="vallab" x="235" y="202">70,752</text>
+        <text class="axislab" x="144" y="244" text-anchor="end">Vigenère windows</text><rect class="bar-a" x="150" y="230" width="30" height="18"/><text class="vallab" x="186" y="244">26,817</text>
+      </svg>
+      <p class="note">Plus the full skip sweep behind the windows: <b>5,943,010 skip sequences</b> across intervals 2–1,050 and every offset, in 20 reading orders. Zero checksum-valid WIFs, zero anchors.</p>
+    </div>
+
+    <div class="card">
+      <h3>Digit recurrence by lag</h3>
+      <p class="note" style="margin-top:0">How often a digit equals the digit N steps earlier. Random digits would sit on the dashed line.</p>
+      <svg viewBox="0 0 560 300" role="img" aria-label="Line chart of digit match rate by lag: 0.00 at lags 1, 2 and 3; about 0.18 at lag 10, 0.16 at lag 20, 0.20 at lag 29; chance level 0.10 shown dashed.">
+        <!-- plot: x 60..530 for lag 0..30 ; y 250 (0.00) .. 40 (0.25) => y = 250 - rate*840 -->
+        <line class="axis" x1="60" y1="250" x2="530" y2="250"/><line class="axis" x1="60" y1="40" x2="60" y2="250"/>
+        <line class="chance" x1="60" y1="166" x2="530" y2="166"/>
+        <text class="axislab" x="534" y="162">chance 0.10</text>
+        <text class="axislab" x="30" y="254">0.00</text><text class="axislab" x="30" y="170">0.10</text><text class="axislab" x="30" y="86">0.20</text><text class="axislab" x="30" y="44">0.25</text>
+        <polyline points="76,250 91,250 107,250 216,99 372,116 513,82" fill="none" stroke="var(--cyan)" stroke-width="2.5"/>
+        <circle cx="76" cy="250" r="4.5" class="bar-c"/><circle cx="91" cy="250" r="4.5" class="bar-c"/><circle cx="107" cy="250" r="4.5" class="bar-c"/>
+        <circle cx="216" cy="99" r="4.5" class="bar-a"/><circle cx="372" cy="116" r="4.5" class="bar-a"/><circle cx="513" cy="82" r="4.5" class="bar-a"/>
+        <text class="vallab" x="66" y="272">lag 1</text><text class="vallab" x="86" y="272">2</text><text class="vallab" x="102" y="272">3</text>
+        <text class="vallab" x="200" y="272">lag 10</text><text class="vallab" x="356" y="272">lag 20</text><text class="vallab" x="492" y="272">lag 29</text>
+        <text class="vallab" x="196" y="88">0.18</text><text class="vallab" x="352" y="105">0.16</text><text class="vallab" x="490" y="70">0.20</text>
+      </svg>
+      <p class="note">No digit repeats within a distance of three — for random digits that happens with probability around <b>1 in 10<sup>24</sup></b>. Digits return after ~10 steps (mean gap 9.98). The string was generated to <i>look</i> random: a no-repeat rule plus a pull toward recent digits. It is not π, e, a root, a logarithm, or any linear recurrence.</p>
+    </div>
+
+    <div class="card">
+      <h3>The nine motifs — one arithmetic ladder</h3>
+      <p class="note" style="margin-top:0">The author's BINGO (27 Nov 2026) widened the target: the 0 in 9vw04 may stand for any single decimal digit. As Base58 numbers the nine targets step by exactly 58.</p>
+      <svg viewBox="0 0 560 250" role="img" aria-label="Dot plot of offset above 9vw14 value: 9vw14 offset 0, 9vw24 offset 58, 9vw34 116, 9vw44 174, 9vw54 232, 9vw64 290, 9vw74 348, 9vw84 406, 9vw94 464.">
+        <!-- y = 210 - offset*0.4 ; offset max 464 -> top 24 -->
+        <line class="axis" x1="70" y1="210" x2="530" y2="210"/><line class="axis" x1="70" y1="24" x2="70" y2="210"/>
+        <text class="axislab" x="18" y="214">+0</text><text class="axislab" x="8" y="128">+232</text><text class="axislab" x="8" y="30">+464</text>
+        <g font-family="IBM Plex Mono, monospace">
+          <circle cx="92" cy="210" r="6" class="bar-c"/><text class="axislab" x="92" y="232" text-anchor="middle">9vw14</text>
+          <circle cx="143" cy="187" r="6" class="bar-c"/><text class="axislab" x="143" y="232" text-anchor="middle">24</text>
+          <circle cx="194" cy="164" r="6" class="bar-c"/><text class="axislab" x="194" y="232" text-anchor="middle">34</text>
+          <circle cx="245" cy="140" r="6" class="bar-c"/><text class="axislab" x="245" y="232" text-anchor="middle">44</text>
+          <circle cx="296" cy="117" r="6" class="bar-a"/><text class="axislab" x="296" y="232" text-anchor="middle">54</text>
+          <circle cx="347" cy="94" r="6" class="bar-c"/><text class="axislab" x="347" y="232" text-anchor="middle">64</text>
+          <circle cx="398" cy="71" r="6" class="bar-c"/><text class="axislab" x="398" y="232" text-anchor="middle">74</text>
+          <circle cx="449" cy="48" r="6" class="bar-c"/><text class="axislab" x="449" y="232" text-anchor="middle">84</text>
+          <circle cx="500" cy="24" r="6" class="bar-c"/><text class="axislab" x="500" y="232" text-anchor="middle">94</text>
+        </g>
+        <polyline points="92,210 143,187 194,164 245,140 296,117 347,94 398,71 449,48 500,24" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+      </svg>
+      <p class="note">Base value <b class="mono">9vw14 = 101,054,563</b>, each step <b class="mono">+58</b>, up to <b class="mono">9vw94 = 101,055,027</b>. The full re-sweep against all nine residues: 331,549 candidates, gate sanity-checked on 20,000 random keys first. Zero.</p>
+      <label for="motifPick" style="font-family:'IBM Plex Mono',monospace;font-size:13px">Try a motif:</label>
+      <select id="motifPick"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select>
+      <p class="motifout" id="motifOut" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h3>Prize wallet — funded, spent, remaining</h3>
+      <p class="note" style="margin-top:0">Re-verified live via mempool.space, 6 Dec 2026, 9:12 PM CST. Unmoved since 28 Nov 2024 · 4 transactions.</p>
+      <svg viewBox="0 0 560 210" role="img" aria-label="Stacked bar of 5,081,908 sats funded: 3,061,148 spent (60.2 percent) and 2,020,760 remaining (39.8 percent).">
+        <!-- total width 60..530 = 470px for 5,081,908 ; spent 60.24% = 283px ; balance 187px -->
+        <rect class="bar-r" x="60" y="60" width="283" height="52"/>
+        <rect class="bar-a" x="343" y="60" width="187" height="52"/>
+        <text class="vallab" x="70" y="82">SPENT</text><text class="vallab" x="70" y="100">3,061,148 sats · 60.2%</text>
+        <text class="vallab" x="353" y="82">STILL THERE</text><text class="vallab" x="353" y="100">2,020,760 · 39.8%</text>
+        <text class="axislab" x="60" y="140">Funded total: 5,081,908 sats — the amber segment is the prize. Nobody has claimed it.</text>
+        <text class="axislab" x="60" y="162">Mask: ******9vw04********************9vw04 — 36 chars;</text>
+        <text class="axislab" x="60" y="180">motif at positions 7–11 and 32–36, 25 apart.</text>
+        <text class="axislab" x="60" y="196">A WIF is 51–52 chars, so the mask is shorter than the thing it describes.</text>
+      </svg>
+      <p class="note">The mask cannot be literal: Base58 has no <b>0</b> and no capital <b>O</b>, so 9vw04 can never appear inside a real WIF as written. The author confirmed the character is a zero, confirmed it “appears as is,” then conceded the claim is “technically not correct.” Every substitute the alphabet allows — Q, o, D, 8 — was tested at every placement: <b>727,408 anchor candidates, zero valid</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GRID ============ -->
+<section id="grid">
+  <div class="sec-head"><span class="no">02</span><h2>The grid — 525 digits</h2><p>Transcribed cell by cell, two independent methods, disputes settled from enlarged crops.</p></div>
+  <div class="gridbox">
+    <div class="digitgrid" id="digitGrid" aria-label="The 525-digit grid, 21 rows of 25 digits"></div>
+    <div class="gridmeta">
+      <span class="chip">21 ROWS × 50 CHARS = 1,050 CELLS</span>
+      <span class="chip">METHODS AGREED ON 524 / 525 CELLS</span>
+      <span class="chip amber">ROW 13 DISPUTE SETTLED BY CROP: DIGIT IS 2</span>
+      <span class="chip">ROW 7 DISPUTE SETTLED BY CROP: DIGIT IS 3</span>
+    </div>
+    <p style="color:var(--muted);font-size:14.5px;max-width:78ch">The letters beside the digits are a fixed 26-letter cycle repeating with <b>zero mismatches in 525 pairs</b> — a cycle that never varies carries no information. Colour is decided entirely by the letter (O grey, M and G blue, N lavender, the rest white; digits pink). The grid's entire information content is its 525 digits:</p>
+    <div class="cycle">LETTER CYCLE · TUVWYZROBMJKHLXQNPACDEFGIS · ×525 PAIRS · 0 MISMATCHES</div>
+    <p class="motifout" id="freqOut" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- ============ HINTS ============ -->
+<section id="hints">
+  <div class="sec-head"><span class="no">03</span><h2>Every hint, in the order given</h2><p>“Every word is a clue.” Each hint was worked as an instruction, not decoration.</p></div>
+  <ol class="tl">
+    <li><span class="when">21 DEC 2024</span><div class="what"><strong>“Everything for the private key can be found within this message.” The key is a WIF.</strong><span>Post, grid and later hints treated as one message. Nothing outside it ever survived checking.</span></div></li>
+    <li><span class="when">22 DEC – 13 JAN</span><div class="what"><strong>“I don't really like rainbows” — later confirmed as “a hit.”</strong><span>Read three ways: rainbow tables, excluding rainbow-coloured cells, the word itself as key material. All three tested and closed.</span></div></li>
+    <li><span class="when">1–2 JAN 2025</span><div class="what"><strong>“All the clues are in the post”; all five characters of 9vw04 “appear 2 times in the private key example.”</strong><span>The mask built literally, then under every substitute character the WIF alphabet allows.</span></div></li>
+    <li><span class="when">4 JAN 2025</span><div class="what"><strong>“Sometimes you just need to look in the mirror.”</strong><span>Mirrored, reversed and rotated streams, then Atbash — the mirror cipher — in both of its forms. Closed 6 December.</span></div></li>
+    <li><span class="when">5 JAN 2025</span><div class="what"><strong>“The small thing everybody has overlooked so far.”</strong><span>Hunted: a misread cell, an overlooked character, hidden file data. The transcription is correct; the images carry no hidden data.</span></div></li>
+    <li><span class="when">9 JAN 2025</span><div class="what"><strong>“Nope just your Brian”; “the spelling is incorrect on purpose.”</strong><span>Read as a hand-solvable puzzle — no heavy machinery in the decode itself — and the Brian→brain letter swap tested as a mapping.</span></div></li>
+    <li><span class="when">13 JAN 2025</span><div class="what"><strong>Daniel Shanks, creator of baby-step giant-step: “trust me that's very important here.”</strong><span>BSGS run everywhere a range or stride could be justified, plus the small hand-sized discrete-log version. See Closed Work.</span></div></li>
+    <li><span class="when">1 MAR 2026</span><div class="what"><strong>“Every Nth character has something to say.”</strong><span>A fixed-interval skip cipher. Swept every interval, every offset, twenty reading orders — exhausted.</span></div></li>
+    <li><span class="when">16 NOV 2026</span><div class="what"><strong>The repeated character is a zero — “not an 'o', and yes it appears as is in the WIF.”</strong><span>Zero, letter o, and every other reading the WIF alphabet permits, tested at every position.</span></div></li>
+    <li><span class="when">21 NOV 2026</span><div class="what"><strong>“1 person was really close”; “technically not 'correct'”; “not taking things at face value.”</strong><span>The concession taken seriously: the mask as a picture of the format, not a literal substring. Now the leading reading — and Question 1 in the letter.</span></div></li>
+    <li><span class="when">24 NOV 2026</span><div class="what"><strong>Rainbow-table photograph, plate marked #; “utility of the repeated hints”; “a little bit of understanding with math would be helpful.”</strong><span>Viewed at full size: wordplay for rainbow tables and hashing, not data. The arithmetic readings were run over the grid.</span></div></li>
+    <li><span class="when">27 NOV 2026</span><div class="what"><strong>BINGO reaction to solver1998: the 0 in 9vw04 may stand for one decimal character.</strong><span>Confirmed live from the author's with_replies timeline 6 Dec (status 2126384850781475133, Larry David BINGO GIF, 994 views). Target widened from 9vw14 alone to the full family 9vw14–9vw94 and everything re-swept.</span></div></li>
+  </ol>
+  <p style="color:var(--muted);font-size:14.5px">Two images closed as wordplay once actually looked at: the rainbow video is 60 frames of one static rainbow over clouds, and the 1 March spiral carries no text. In both, the picture is the hint, not the data.</p>
+</section>
+
+<!-- ============ CLOSED WORK ============ -->
+<section id="closed">
+  <div class="sec-head"><span class="no">04</span><h2>Closed work — with counts</h2><p>One number runs through all of it: across ~700,000 WIF-length windows from grid characters, not one was ever checksum-valid.</p></div>
+  <div class="card" style="margin-bottom:14px">
+    <table>
+      <thead><tr><th>Construction</th><th>What was run</th><th class="num">Tested</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td><b>Skip cipher</b></td><td>Intervals 2–1,050, every offset, digit / letter / pair streams, 20 reading orders (rows, columns, snakes, spirals, diagonals, mirrors, 180°)</td><td class="num">5,943,010 seq.</td><td class="result-zero">0 valid WIFs</td></tr>
+        <tr><td><b>Mirror readings</b></td><td>23 mirrored streams + tweet text reversed by word and by character, hashed</td><td class="num">34,427 win.</td><td class="result-zero">0 hits</td></tr>
+        <tr><td><b>Colour &amp; letter selections</b></td><td>Every colour class, single letters, parity, rows/columns as numbers, blocks of 13/26/52 — incl. corrected non-rainbow extraction</td><td class="num">35,702 cand.</td><td class="result-zero">0 hits</td></tr>
+        <tr><td><b>Caesar / Vigenère / +16 rotation</b></td><td>All 26 letter shifts, all 10 digit shifts; Vigenère with 16 puzzle keywords both directions; alliance cyclic map, all 36 rotations verified</td><td class="num">119,819 win.</td><td class="result-zero">0 hits</td></tr>
+        <tr><td><b>Hashes &amp; brainwallets</b></td><td>SHA-256, double SHA-256, SHA-512 of grid, tweet text, hint words, handle, phrase×grid combos, 462 windows of 64 digits</td><td class="num">1,000s</td><td class="result-zero">0 hits</td></tr>
+        <tr><td><b>Tweet text as true UTF-8</b></td><td>24 texts × 3 hashes (72) + exact posted bytes — curly apostrophe U+2019, ≈ U+2248, ⬇️ U+2B07 U+FE0F (18)</td><td class="num">90</td><td class="result-zero">0 hits</td></tr>
+        <tr><td><b>Mask anchors</b></td><td>Substitutes Q, o, D, 8 for the 0; positions 7–11 &amp; 32–36, complements, then every placement 25 apart in a 51/52-char WIF, 12 streams × 8 mappings</td><td class="num">727,408</td><td class="result-zero">0 valid</td></tr>
+        <tr><td><b>BSGS — ranges</b></td><td>Direct scan to 5,000,000; BSGS excludes &lt; 10¹²; ±2³⁹ around every grid-derived integer (decimal, hex, reversed, colour)</td><td class="num">—</td><td class="result-zero">Key not there</td></tr>
+        <tr><td><b>BSGS — strides &amp; low words</b></td><td>Multiples of every grid stride with quotient &lt; 2⁴⁰ (26 searches) + 10 low-word searches on the bottom 160 bits</td><td class="num">36 searches</td><td class="result-zero">0 hits</td></tr>
+        <tr><td><b>Hand-sized discrete logs</b></td><td>All 21 row numbers factored; 934 decimal problems (604 solved) + 5,251 letter/colour solutions, each tested as key, interval and offset; prime 93,820,541 included</td><td class="num">6,185 problems</td><td class="result-zero">0 hits</td></tr>
+        <tr><td><b>Signatures</b></td><td>Both spends (Oct 2021, Nov 2024) verified against the public key; no nonce reuse; secret not small, not grid-derived (63 cand.), not &lt; 10¹²; not the sig values or their sum/difference/XOR</td><td class="num">—</td><td class="result-zero">No exploit</td></tr>
+        <tr><td><b>Seeded generators</b></td><td>Python MT to seed 10,000,000, common LCGs, xorshift, Java, NumPy PCG64, JS/Rust/Go — under 3 no-repeat rules. Best match: 7 leading digits = exactly chance</td><td class="num">10M+ seeds</td><td class="result-zero">No generator fits</td></tr>
+        <tr><td><b>Atbash, both mirrors</b></td><td>Alphabetical opposite + reflection inside the 26-letter cycle itself, 12 reading orders</td><td class="num">70,752 win.</td><td class="result-zero">0 of everything</td></tr>
+        <tr><td><b>Variable-step walks</b></td><td>Step by the digit you're standing on (±1, forward/back, stop/wrap), mirrored walks, fixed/paired/alternating jumps — the “three types of jumps”</td><td class="num">332,157 cand.</td><td class="result-zero">0 hits</td></tr>
+        <tr><td><b>Nine-residue re-sweep</b></td><td>Full string + reverse, variant at pair 158, special-letter streams, all rows/columns/210 row pairs, 48–52-digit windows, bit-slices, hashes, modular reductions — vs all 9 residues</td><td class="num">331,549</td><td class="result-zero">0 hits</td></tr>
+        <tr><td><b>Samar's range + offset</b></td><td>Mask ≈ 186 bits in Base36 — a range plus offset, not the key. 110 Base36 anchors × 226 grid/hash offsets, added and subtracted</td><td class="num">49,610</td><td class="result-zero">0 hits</td></tr>
+        <tr><td><b>KryoTutorias video</b></td><td>Full Portuguese transcript (292 cues), all 22 comments, 720p frames. Diagonal alignment, Caesar (correct texto), Vigenère (real password “abc”, not “9vw04”), per-cell Caesar. His “missing digit” claim refuted: all 21 rows contain all 10 digits; “66” occurs 0 times. His image MD5 matches ours byte-for-byte</td><td class="num">2,900 cand.</td><td class="result-zero">0 hits</td></tr>
+        <tr><td><b>Forensics</b></td><td>All 3 images: no metadata beyond a colour profile, nothing after JPEG end, no readable strings, LSB planes are ordinary JPEG noise</td><td class="num">3 images</td><td class="result-zero">No hidden data</td></tr>
+        <tr><td><b>Other public work</b></td><td>The one public repo for this address re-implemented without running its code. Its grid is corrupted — 545 digits vs 525, diverging at digit 8 — and its two claimed results contradict each other</td><td class="num">1,764 cand.</td><td class="result-zero">Noise, not a near miss</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="verify"><b>The strongest single result:</b> across roughly 700,000 WIF-length windows screened from grid-derived characters, <b>not one was ever checksum-valid</b>. A correct stream should eventually produce valid windows by accident. Its complete absence says the stream or mapping that makes the WIF has not been found yet — by anyone, as far as the public record shows.</div>
+</section>
+
+<!-- ============ THINKING ============ -->
+<section id="thinking">
+  <div class="sec-head"><span class="no">05</span><h2>How the dead ends moved the search</h2><p>Six ideas, each killed by a test its predecessor made necessary — not by a hunch.</p></div>
+  <div class="stack two">
+    <div class="mini"><h3>1 · The digits are the key, read directly</h3><p>Decimal, chunks, hashed — tried first because it needs no extra parameter. Failed completely, and the digit statistics explained why: a no-repeat-generated string is not how anyone writes down a key.</p><p><b>Lesson:</b> the digits are material a method acts on, not the key.</p></div>
+    <div class="mini"><h3>2 · A method selects the key</h3><p>The hints name methods, so: every Nth character, look in the mirror, exclude the rainbows. A plain skip can't even spell the motif — digit, letter, letter, digit, digit — which forced separate streams and every reading order. 5.9 million sequences, not one valid WIF.</p><p><b>Lesson:</b> if every interval and order fails, the mapping after selection is wrong — or there is no selection. Test mappings next.</p></div>
+    <div class="mini"><h3>3 · The mapping is the missing step</h3><p>Caesar, Vigenère, Atbash, the +16 rotation, letter→Base58 maps, colour orders. This is where the checksum fact emerged: zero valid WIFs, ever, across 700,000 tries — even accident should have produced some.</p><p><b>Lesson:</b> the problem is upstream of the mapping. Something about the source is assumed wrongly.</p></div>
+    <div class="mini"><h3>4 · Question the anchor</h3><p>The Base58 paradox — no 0, no O — treated as evidence instead of a quirk, and the author's “technically not correct” agrees. Every substitute at every placement: wrong not in character or position, but in existence, for every stream on file.</p><p><b>Lesson:</b> drop the anchor as a requirement. Search anchor-free — which is what a range search is.</p></div>
+    <div class="mini"><h3>5 · If there is no anchor, there must be a range</h3><p>Shanks became the main line: BSGS intervals, strides, low-word slabs, then the hand-sized discrete logs “just your Brian” suggests. Every range was built from a grid number, because an invented range proves nothing. All missed, informatively.</p><p><b>Lesson:</b> the key does not live near any number the grid obviously names.</p></div>
+    <div class="mini"><h3>6 · Check the assumptions underneath</h3><p>A misread grid and a too-narrow target could have poisoned every run. The grid survived re-extraction and crops — solid. The target did not: every gate had silently assumed the digit 1. Widening to all nine motifs and re-sweeping still returned zero — which is why the zero is now trusted.</p><p><b>Lesson:</b> what remains is not a bigger search. It is a missing fact.</p></div>
+  </div>
+</section>
+
+<!-- ============ LETTER ============ -->
+<section id="letter">
+  <div class="sec-head"><span class="no">06</span><h2>The letter to the author</h2><p>The whole dossier in one place, written to the one person who can steer it.</p></div>
+  <article class="letter">
+    <p class="kicker" style="margin-bottom:14px">A letter to the author · Gem Finder 9vw04</p>
+    <h3 style="font-size:clamp(22px,4vw,30px);margin:0 0 18px">Am I close — and where would you point me next?</h3>
+    <div class="meta">
+      <div><b>To:</b> @GemfinderOfX</div>
+      <div><b>From:</b> Trevor — @deadbuglabz, Deadbug Labs</div>
+      <div><b>Date:</b> 6 December 2026</div>
+      <div><b>Subject:</b> Your 9vw04 puzzle, announced 21 December 2024</div>
+    </div>
+    <p>Dear Gem Finder,</p>
+    <p>I have been working on 9vw04 properly — not guessing at it, and not skimming it. I transcribed the grid cell by cell, checked every hint you posted in order, and tested each method those hints name, in code, against your public key. Almost everything I tried came back empty, and I want you to see exactly how empty, because the pattern of what failed is itself information. If one person was really close, as you said on 21 November, I would like to know whether any part of what follows is the part they got right.</p>
+    <p>This letter is the whole dossier in one place: the verified facts first, then the hints and the path I took with each one, then the closed work with its counts, and finally the questions and next routes. Everything in it was checked the same way — a candidate counted only if the key it produced derived your compressed public key and your address exactly. Nothing else counted, however good it looked.</p>
+    <blockquote>STATUS, PLAINLY: UNSOLVED. Prize re-verified live at 9:12 PM CST, 6 December 2026 — balance 2,020,760 sats, unmoved. No candidate I have ever generated — in well over a million tested — has matched, and no checksum-valid WIF string has ever been produced from characters taken from your grid. Every concrete construction on file is now closed; the only open lead left is your reply.</blockquote>
+    <h3>The mask cannot be literal — so I tested every way it could be nearly literal</h3>
+    <p>A WIF is written in Base58, an alphabet with no 0 and no capital O. So 9vw04 cannot appear in a WIF as written, and neither can 9vwO4. You confirmed the character is a zero, confirmed it appears as it is, and then conceded the claim is “technically not correct” and that the puzzle is about not taking things at face value. I treated those three statements as one clue and tested every substitute the alphabet allows — Q, o, D and 8 in place of the 0 — at your positions 7–11 and 32–36, then at the complement positions, then at <i>every</i> placement a pair of anchors 25 apart can occupy in a 51- or 52-character WIF: 727,408 anchor candidates over twelve streams and eight mappings. Zero were checksum-valid. That is why my leading reading is now that the mask shows the <i>shape</i> of the answer — a motif, twice, 25 apart — rather than its literal characters.</p>
+    <h3>Shanks, taken seriously and taken by hand</h3>
+    <p>Baby-step giant-step needs a range, and no range has ever been published — by you or by anyone. Within that limit I ran everything a range could honestly be built from. The key is not small: a direct scan to 5,000,000 found nothing, and BSGS excludes everything below 10¹². It is not within 2³⁹ either side of any grid-derived integer, not a multiple of any grid stride with a quotient below 2⁴⁰, and ten low-word searches keyed on the bottom 160 bits of the grid numbers also missed.</p>
+    <p>Your “just your Brian” hint suggests the intended discrete log is small enough to do by hand, so I built that version too. I factored all 21 row numbers — none is prime — and solved the discrete logs their small factors allow: 934 problems in the decimal version, 604 solved, every solution tested as a key, a skip interval and an offset. The letter and colour version solved 5,251 more. Nothing held. The one piece left unbuilt is a discrete log modulo the rows' large prime factors with a solution at or above 10¹² — that needs a full search to about 2⁴¹, and a solution that size would no longer be a hand calculation in any case.</p>
+    <h3>Your BINGO widened the target ninefold</h3>
+    <p>On 27 November a solver proposed that the 0 in 9vw04 stands for a single decimal character. You answered with a BINGO reaction and nothing else. I read that as confirmation, and it exposed a real blind spot: every gate and every sieve had only ever accepted 9vw14. A correct key carrying 9vw24 through 9vw94 would have been thrown away silently. On 6 December I closed that blind spot — the nine-residue re-sweep (331,549 candidates), Atbash in both mirror forms (70,752 windows), variable-step walks (332,157 candidates), and Samar's range-plus-offset theory built exactly as stated (49,610 candidates). All four runs finished the same day. All with zero hits. The KryoTutorias video method and the exact tweet bytes were closed that same evening — 2,900 candidates and 90 candidates respectively, zero hits.</p>
+    <h3>What is left</h3>
+    <p>I am not writing to report a crack, and I am not writing to ask you to hand over the key. I am writing because the remaining routes all run through a fact only you hold, and because you have answered precise questions before — the zero, the BINGO — with a single word or a single image that changed the work. Five questions, each answerable that briefly, would do it again. They are listed in full below.</p>
+    <p>You wrote in February: “The Bitcoin is still there. All the clues are too. Grind.” I have ground — the counts in this letter are the grinding, and I will keep going on the routes above. What I am asking for is not less grinding. It is one steer, in the style you have given steers before, so the next million candidates are aimed at the lock you actually built.</p>
+    <p>Thank you for a puzzle that has survived this much honest work.</p>
+    <div class="sig">Yours, still solving,<br><b style="font-size:17px">Trevor</b><br>@deadbuglabz · Deadbug Labs</div>
+    <p style="color:var(--muted);font-size:13.5px;margin-top:20px">Working notes, scripts and logs for every count in this letter are kept in the project record and are available on request. No private key is included in this letter, and none was found in preparing it.</p>
+  </article>
+</section>
+
+<!-- ============ QUESTIONS ============ -->
+<section id="questions">
+  <div class="sec-head"><span class="no">07</span><h2>Five questions for the author</h2><p>Each answerable in a word or an image — the style he has answered in before.</p></div>
+  <div class="qs">
+    <div class="q"><span class="n">1</span><div><h4>Is the mask a picture of the format, or a literal anchor?</h4><p>The grid's characters cannot fill a WIF around 9vw04 — or Q, o, D, 8 in its place — at any position, in any stream tested. If the mask is a format demonstration, as “technically not correct” suggests, say so, and the anchor hunt ends for everyone still running it.</p></div></div>
+    <div class="q"><span class="n">2</span><div><h4>Was the close person KryoTutorias — and close in what?</h4><p>His video is fully dived: transcript, all 22 comments, 720p frames, every method tested — 2,900 candidates, 0 hits. He claims no closeness and in December 2025 called the challenge “pure stalling.” The author replied to his video share on 12 Jan 2025: “He's close ngl.” ByteBoss asked at the time whether “close” meant how he read the grid or what he did with the characters — never answered. That distinction is the whole fork: reading order, or transformation.</p></div></div>
+    <div class="q"><span class="n">3</span><div><h4>Does the WIF's masked first section begin with K or with L?</h4><p>An open alliance question since before 5 December. The compressed-WIF alternatives. A one-letter answer prunes half the remaining frame.</p></div></div>
+    <div class="q"><span class="n">4</span><div><h4>Is there a range, and does a hint name it?</h4><p>Every justifiable BSGS run is done and empty. If Shanks is “very important,” the range it works over has to come from somewhere in the message. Is it in the post, in a hint, or in the grid — and has it already been computed here without being recognised?</p></div></div>
+    <div class="q"><span class="n">5</span><div><h4>Is the stream geometric at all?</h4><p>Rows, columns, snakes, spirals, diagonals, mirrors, colour orders, letter orders, digit-value orders, and digit-driven walks are all exhausted. If the WIF is hidden in a single post, is the sequence the grid at all — or the text of a post, read in a way whose first character can be 5, K or L? Post-text sweeps found no window that can even begin a WIF.</p></div></div>
+  </div>
+
+  <div class="sec-head" style="margin-top:44px"><span class="no">08</span><h2>Next routes, in order</h2><p></p></div>
+  <div class="stack two">
+    <div class="mini"><h3>1 · The author's reply</h3><p>Highest value by a wide margin. Any one of the five answers re-opens a concrete, testable construction the same day.</p></div>
+    <div class="mini"><h3>2 · The KryoTutorias route — closed</h3><p>Every method he shows, tested in full: 2,900 candidates, 244 WIF strings plus 19,384 WIF windows, 0 hits. Closed unless the author names the part he called close — that is Question 2.</p></div>
+    <div class="mini"><h3>3 · The alliance record, kept current</h3><p>The full chat history — 134 messages, 7 September to 5 December 2026, no earlier messages in existence — has been read and every lead in it tested. The 15-minute hint monitor and the puzzle-hunt watch are still running; the 27 November BINGO was found that way and changed the sieve within hours.</p></div>
+    <div class="mini"><h3>4 · The large-factor discrete log</h3><p>The only unbuilt construction left: discrete logs modulo the row numbers' large prime factors, for solutions at or above 10¹². Expensive, and on the “just your Brian” hint probably not the intended path — it waits behind the routes above.</p></div>
+  </div>
+  <div class="mini" style="margin-top:14px"><h3>Nothing unbounded</h3><p>No 2²⁵⁶ grind, no brute-forcing WIF space, no BSGS without a justified range. Those are not routes; they are noise.</p></div>
+</section>
+
+<!-- ============ POSTSCRIPT ============ -->
+<section id="postscript">
+  <div class="sec-head"><span class="no">09</span><h2>Postscript — the reply check</h2><p>6 December 2026, checked twice in one evening.</p></div>
+  <div class="stack two">
+    <div class="mini"><h3>No reply yet</h3><p>Checked 8:55 PM CST: @GemfinderOfX has <b>not</b> replied to the @deadbuglabz post — 0 replies, 0 reposts, 0 likes, 31 views. Re-checked 9:05 PM: still no reply, 34 views. The post is status 2129742262250951086, posted 6 Dec at 6:58 PM CST.</p></div>
+    <div class="mini"><h3>BINGO confirmed live</h3><p>Direct read of the author's with_replies timeline at 8:55 and 9:05 PM CST: status 2126384850781475133, 27 Nov 2026, reply to solver1998, no text, Larry David BINGO GIF, 8 replies, 1 like, 994 views.</p></div>
+    <div class="mini"><h3>Prize re-verified 9:12 PM CST</h3><p>Balance <b>2,020,760 sats</b> (0.0202076 BTC) · funded 5,081,908 · spent 3,061,148 · tx_count 4 · unmoved since 28 November 2024.</p></div>
+    <div class="mini"><h3>Context</h3><p>The original 9vw04 announcement post now shows as “This post is unavailable” on X, so the reply is orphaned under a dead parent. The author's only puzzle-related activity since 27 November is the BINGO reply; his other posts since (5 Dec meme-coin, 5 Dec Bitcoin, 5 Dec reply to Ansem, 30 Nov quote) are all non-puzzle. He has not answered solver1998's follow-ups of 28 November or 1 December either.</p></div>
+  </div>
+</section>
+
+<footer>
+  GEM FINDER 9VW04 · DOSSIER + LETTER · DEADBUG LABS · ALL COUNTS AS VERIFIED 6 DEC 2026, 9:12 PM CST · STATUS: UNSOLVED · ONE OPEN LEAD: THE AUTHOR'S REPLY
+</footer>
+</main>
+
+<script>
+(function(){
+  var rows=["9382054196270315874936287","0459362704813620491578263","1970485362179405283614795","2836270495103682179402538","6407195286394170365281942","7036853047216502973148631","5297406835192746318025974","8631527049631852706394158","2740683152790463185274039","6158274963052874130692517","4083651279840352641730529","6182473950615287403962147","3058162479385026147935026","4813752960471385260426937","0521483659720481357962415","0364827036295174802635924","1730568194273605148276309","5214703682159473602581473","2609531487026315947520638","1427306519832574603817259","6403127406581936257403286"];
+  var grid=document.getElementById('digitGrid');
+  var freq=[0,0,0,0,0,0,0,0,0,0], total=0, html='';
+  rows.forEach(function(r,i){
+    html+='<div class="row"><span class="rownum">R'+(i+1)+'</span>';
+    for(var j=0;j<r.length;j++){var d=r.charCodeAt(j)-48;freq[d]++;total++;html+='<span class="d'+(d===9||d===0?' hot':'')+'">'+r[j]+'</span>';}
+    html+='</div>';
+  });
+  grid.innerHTML=html;
+  var parts=[];for(var d=0;d<10;d++){parts.push(d+': '+freq[d]);}
+  document.getElementById('freqOut').textContent='Digit frequency computed from the grid above ('+total+' digits) — '+parts.join(' · ')+' · every row contains all 10 digits.';
+  // Motif calculator: 9vw14 = 101054563, step 58
+  var pick=document.getElementById('motifPick'), out=document.getElementById('motifOut');
+  function showMotif(){var n=parseInt(pick.value,10);var v=101054563+(n-1)*58;out.innerHTML='Motif <b>9vw'+n+'4</b> = '+v.toLocaleString('en-US')+' as a Base58 number &nbsp;·&nbsp; offset +'+((n-1)*58)+' above 9vw14';}
+  pick.addEventListener('change',showMotif);showMotif();
+  // Copy address
+  var btn=document.getElementById('copyAddr'), msg=document.getElementById('copyMsg');
+  btn.addEventListener('click',function(){
+    var addr='bc1qr5mssp6snmduqp9enx4dzmcxvk7qw83lceyy2v';
+    function done(){msg.textContent='Copied.';}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(addr).then(done,function(){msg.textContent=addr;});}
+    else{var t=document.createElement('textarea');t.value=addr;document.body.appendChild(t);t.select();try{document.execCommand('copy');done();}catch(e){msg.textContent=addr;}document.body.removeChild(t);}
+  });
+})();
+</script>
+</body>
+</html>
