@@ -6,7 +6,7 @@ Work by Trevor — @deadbuglabz, Deadbug Labs — on the 9vw04 Bitcoin puzzle by
 
 - **Google Doc (letter):** https://docs.google.com/document/d/1mttssDUcPDp3GwGjh7KC_OuzUZ1vZp2Ux4lbe9_t3wI/edit?usp=drivesdk
 - **Full lead dossier (web):** https://deadbuglabs.github.io/gem-finder-9vw04-dossier/dossier.html
-- **Essay PDF:** https://muse.ai/files/686117381258889/977756555177141/bnfn6zcebssardi238w06rud/gem-finder-9vw04-essay.pdf
+- **Essay PDF:** https://muse.ai/files/686117381258889/1164595559655522/39vjt4qz04ivnx9uls62fbpe/gem-finder-9vw04-essay.pdf
 - The full dossier is also in this repo as `dossier.html`.
 
 **Status, 6 December 2026:** unsolved. Prize 2,020,760 sats, re-verified live 9:12 p.m. CST, unmoved. Every concrete construction on file is closed; the only open lead is the author's reply. The letter below is the complete record.
