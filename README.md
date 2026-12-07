@@ -5,7 +5,7 @@ Work by Trevor — @deadbuglabz, Deadbug Labs — on the 9vw04 Bitcoin puzzle by
 **Read it where you like:**
 
 - **Google Doc (letter):** https://docs.google.com/document/d/1mttssDUcPDp3GwGjh7KC_OuzUZ1vZp2Ux4lbe9_t3wI/edit?usp=drivesdk
-- **Full lead dossier (web):** https://muse.ai/s/gem-finder-lead-dossier-by6xi6xrxgxgkxvn/ON-QRg-9ppcfSB0vveVH0652zeJgvRjeqFhIK_8I8dE
+- **Full lead dossier (web):** https://deadbuglabs.github.io/gem-finder-9vw04-dossier/dossier.html
 - **Essay PDF:** https://muse.ai/files/686117381258889/977756555177141/bnfn6zcebssardi238w06rud/gem-finder-9vw04-essay.pdf
 - The full dossier is also in this repo as `dossier.html`.
 
